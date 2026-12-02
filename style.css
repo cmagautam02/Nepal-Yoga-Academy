@@ -1,0 +1,2067 @@
+
+/* =========================================================
+   NEPAL YOGA ACADEMY
+   DESIGN: LUXURY HIMALAYAN HERITAGE
+   ========================================================= */
+
+
+/* ==================== ROOT ==================== */
+
+:root {
+    --forest: #26382b;
+    --forest-dark: #19271e;
+    --forest-light: #405744;
+
+    --olive: #7c8565;
+    --sage: #a7ad91;
+
+    --gold: #b99a65;
+    --gold-light: #d7c39b;
+
+    --cream: #f6f3eb;
+    --ivory: #fffdf7;
+    --white: #ffffff;
+
+    --text: #343b32;
+    --muted: #77796e;
+
+    --border: rgba(38, 56, 43, 0.14);
+
+    --heading: "Playfair Display", Georgia, serif;
+    --display: "Cinzel", Georgia, serif;
+    --body: "DM Sans", sans-serif;
+
+    --shadow: 0 20px 60px rgba(25, 39, 30, 0.12);
+    --transition: 0.4s ease;
+}
+
+
+/* ==================== RESET ==================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--body);
+    color: var(--text);
+    background: var(--ivory);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body,
+button,
+input {
+    font-family: var(--body);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--white);
+}
+
+
+/* ==================== GLOBAL LAYOUT ==================== */
+
+.section-padding {
+    padding: 120px 7%;
+}
+
+.section-container {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    color: var(--forest);
+    font-family: var(--heading);
+    font-size: clamp(38px, 4.5vw, 65px);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+}
+
+.section-title em {
+    color: var(--olive);
+    font-weight: 400;
+}
+
+.gold-divider {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 28px 0;
+}
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 65px;
+}
+
+.section-heading.centered {
+    text-align: center;
+}
+
+.section-heading > p {
+    max-width: 590px;
+    margin: 20px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* ==================== PRELOADER ==================== */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8eee4;
+    text-align: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-content {
+    padding: 25px;
+    animation: preloaderAppear 1.2s ease both;
+}
+
+.preloader-symbol {
+    font-family: var(--heading);
+    font-size: 65px;
+    color: var(--forest);
+    margin-bottom: 15px;
+    animation: breathe 2.5s infinite ease-in-out;
+}
+
+.preloader-line {
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 22px;
+}
+
+.preloader-content h2 {
+    font-family: var(--heading);
+    font-size: 29px;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.preloader-content p {
+    color: var(--olive);
+    font-family: var(--display);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes preloaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================== ANNOUNCEMENT BAR ==================== */
+
+.announcement-bar {
+    min-height: 38px;
+    padding: 7px 7%;
+    background: var(--forest-dark);
+    color: #e9e3d3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    font-size: 10px;
+    letter-spacing: 0.4px;
+}
+
+.announcement-bar p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.announcement-bar p i {
+    color: var(--gold-light);
+}
+
+.announcement-bar a {
+    color: var(--gold-light);
+    transition: var(--transition);
+}
+
+.announcement-bar a:hover {
+    color: var(--white);
+}
+
+
+/* ==================== HEADER ==================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+
+    background: rgba(255, 253, 247, 0.96);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.header-inner {
+    max-width: 1600px;
+    min-height: 88px;
+    margin: auto;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 8px 30px rgba(25, 39, 30, 0.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-symbol {
+    font-family: var(--heading);
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+.brand-text strong {
+    color: var(--forest);
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.brand-text small {
+    color: var(--olive);
+    font-family: var(--display);
+    font-size: 9px;
+    letter-spacing: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links > a:not(.nav-button) {
+    position: relative;
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.nav-links > a:not(.nav-button)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.nav-links > a:not(.nav-button):hover {
+    color: var(--gold);
+}
+
+.nav-links > a:not(.nav-button):hover::after {
+    width: 100%;
+}
+
+.nav-button {
+    padding: 13px 19px;
+    background: var(--forest);
+    color: var(--white);
+    font-family: var(--display);
+    font-size: 9px;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.nav-button:hover {
+    background: var(--gold);
+    color: var(--forest-dark);
+}
+
+.nav-button i {
+    margin-left: 6px;
+    font-size: 9px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 1.5px;
+    background: var(--forest);
+    transition: var(--transition);
+}
+
+
+/* ==================== HERO ==================== */
+
+.hero {
+    min-height: 760px;
+    height: calc(100vh - 126px);
+    max-height: 950px;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+    background: var(--forest-dark);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("https://www.nepalyogaacademy.com/wp-content/uploads/2026/07/Cultivating-Inner-Harmony-Throught-Wisdom-scaled.jpg");
+    background-size: cover;
+    background-position: center;
+
+    transform: scale(1.04);
+    animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(18, 32, 23, 0.91) 0%,
+            rgba(18, 32, 23, 0.73) 48%,
+            rgba(18, 32, 23, 0.13) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(18, 32, 23, 0.35),
+            transparent 45%
+        );
+}
+
+@keyframes heroZoom {
+    from {
+        transform: scale(1.04);
+    }
+
+    to {
+        transform: scale(1.13);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 80px 7%;
+
+    color: var(--white);
+    animation: heroContentIn 1.2s ease both;
+}
+
+@keyframes heroContentIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold-light);
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+}
+
+.hero-label span {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: var(--heading);
+    font-size: clamp(55px, 7vw, 100px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    max-width: 950px;
+}
+
+.hero h1 em {
+    color: var(--gold-light);
+    font-weight: 400;
+}
+
+.hero-content > p {
+    max-width: 520px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 27px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 38px;
+}
+
+.button {
+    min-height: 51px;
+    padding: 0 25px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    font-family: var(--display);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+
+    transition: var(--transition);
+}
+
+.button i {
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.button:hover i {
+    transform: translateX(5px);
+}
+
+.button-light {
+    background: var(--gold-light);
+    color: var(--forest-dark);
+}
+
+.button-light:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+.button-outline {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    color: var(--white);
+    background: transparent;
+}
+
+.button-outline:hover {
+    background: var(--white);
+    color: var(--forest);
+    border-color: var(--white);
+}
+
+.button-dark {
+    background: var(--forest);
+    color: var(--white);
+}
+
+.button-dark:hover {
+    background: var(--gold);
+    color: var(--forest-dark);
+    transform: translateY(-3px);
+}
+
+.hero-bottom-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 75px;
+
+    color: rgba(255, 255, 255, 0.65);
+    font-family: var(--display);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.hero-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.scroll-indicator {
+    position: absolute;
+    z-index: 3;
+    right: 7%;
+    bottom: 45px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator i {
+    color: var(--gold-light);
+    animation: scrollDown 1.5s infinite;
+}
+
+@keyframes scrollDown {
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+
+/* ==================== INTRO ==================== */
+
+.intro-section {
+    background: var(--ivory);
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 100px;
+}
+
+.intro-image-area {
+    position: relative;
+    padding: 0 25px 35px 0;
+}
+
+.intro-image-main {
+    height: 550px;
+    overflow: hidden;
+}
+
+.intro-image-main img {
+    transition: transform 1s ease;
+}
+
+.intro-image-area:hover img {
+    transform: scale(1.04);
+}
+
+.intro-image-area::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 65%;
+    bottom: 0;
+    right: 0;
+
+    border: 1px solid var(--gold);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.intro-image-main {
+    position: relative;
+    z-index: 1;
+}
+
+.intro-image-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 55px;
+    left: 0;
+
+    max-width: 260px;
+    padding: 22px 25px;
+
+    background: var(--forest);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.intro-image-caption span {
+    color: var(--gold-light);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.intro-image-caption p {
+    font-family: var(--heading);
+    font-size: 17px;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+.intro-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 17px;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 23px;
+    padding-bottom: 7px;
+
+    border-bottom: 1px solid var(--gold);
+
+    color: var(--forest);
+    font-family: var(--display);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    transition: var(--transition);
+}
+
+.text-link i {
+    color: var(--gold);
+    transition: transform 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--gold);
+}
+
+.text-link:hover i {
+    transform: translateX(6px);
+}
+
+
+/* ==================== PHILOSOPHY STRIP ==================== */
+
+.philosophy-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background: var(--forest);
+    padding: 40px 7%;
+    gap: 25px;
+}
+
+.philosophy-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+
+    padding: 15px 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.philosophy-item:last-child {
+    border-right: none;
+}
+
+.philosophy-icon {
+    color: var(--gold-light);
+    font-size: 27px;
+}
+
+.philosophy-item h3 {
+    color: var(--white);
+    font-family: var(--heading);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.philosophy-item p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+
+/* ==================== COURSES ==================== */
+
+.courses-section {
+    background: var(--cream);
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: var(--ivory);
+    border: 1px solid rgba(38, 56, 43, 0.08);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow);
+}
+
+.course-image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+}
+
+.course-image img {
+    transition: transform 0.8s ease;
+}
+
+.course-card:hover .course-image img {
+    transform: scale(1.09);
+}
+
+.course-duration {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+
+    padding: 8px 12px;
+    background: var(--forest);
+    color: var(--gold-light);
+
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.course-content {
+    padding: 26px 22px 22px;
+}
+
+.course-category {
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.course-content h3 {
+    color: var(--forest);
+    font-family: var(--heading);
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 13px 0;
+}
+
+.course-content > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 90px;
+}
+
+.course-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.course-footer div {
+    display: flex;
+    flex-direction: column;
+}
+
+.course-footer small {
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.course-footer strong {
+    color: var(--forest);
+    font-family: var(--heading);
+    font-size: 21px;
+    margin-top: 3px;
+}
+
+.course-footer > a {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--gold);
+    color: var(--forest);
+    transition: var(--transition);
+}
+
+.course-footer > a:hover {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--gold-light);
+}
+
+.courses-bottom {
+    margin-top: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.courses-bottom p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ==================== EXPERIENCE ==================== */
+
+.experience-section {
+    min-height: 590px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background: var(--forest-dark);
+}
+
+.experience-image {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("https://www.nepalyogaacademy.com/wp-content/uploads/2025/03/sanatan-yoga-essence.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.experience-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 37, 26, 0.94),
+        rgba(20, 37, 26, 0.65),
+        rgba(20, 37, 26, 0.25)
+    );
+}
+
+.experience-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 110px 10%;
+    color: var(--white);
+}
+
+.experience-content .section-eyebrow {
+    color: var(--gold-light);
+}
+
+.experience-content h2 {
+    font-family: var(--heading);
+    font-size: clamp(43px, 5vw, 70px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.experience-content h2 em {
+    color: var(--gold-light);
+}
+
+.experience-content p {
+    max-width: 490px;
+    margin: 25px 0 32px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* ==================== ACCOMMODATION ==================== */
+
+.accommodation-section {
+    background: var(--ivory);
+}
+
+.accommodation-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+.accommodation-heading .text-link {
+    margin-bottom: 10px;
+}
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.room-card {
+    cursor: pointer;
+}
+
+.room-image {
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+    background: var(--cream);
+}
+
+.room-image img {
+    transition: transform 0.8s ease;
+}
+
+.room-card:hover .room-image img {
+    transform: scale(1.08);
+}
+
+.room-info {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.room-info span {
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.room-info h3 {
+    color: var(--forest);
+    font-family: var(--heading);
+    font-size: 22px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+
+/* ==================== GURUJI ==================== */
+
+.guruji-section {
+    background: #eeece2;
+}
+
+.guruji-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    align-items: center;
+    gap: 100px;
+}
+
+.guruji-image {
+    height: 600px;
+    position: relative;
+    padding: 0 0 25px 25px;
+}
+
+.guruji-image::before {
+    content: "";
+    position: absolute;
+    inset: 0 25px 25px 0;
+    border: 1px solid var(--gold);
+}
+
+.guruji-image img {
+    position: relative;
+    z-index: 1;
+    object-position: center;
+}
+
+.guruji-image-label {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 0;
+    padding: 17px 22px;
+    background: var(--forest);
+}
+
+.guruji-image-label span {
+    color: var(--gold-light);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.guruji-content h3 {
+    color: var(--forest);
+    font-family: var(--heading);
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.guruji-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.guruji-content .button {
+    margin-top: 22px;
+}
+
+
+/* ==================== TESTIMONIALS ==================== */
+
+.testimonials-section {
+    background: var(--forest);
+    color: var(--white);
+}
+
+.testimonials-section .section-title {
+    color: var(--white);
+}
+
+.testimonials-section .section-title em {
+    color: var(--gold-light);
+}
+
+.testimonials-section .section-heading > p {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.testimonial-card {
+    max-width: 760px;
+    margin: auto;
+    padding: 50px 40px;
+
+    text-align: center;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.testimonial-quote {
+    color: var(--gold-light);
+    font-family: var(--heading);
+    font-size: 90px;
+    line-height: 0.8;
+}
+
+.testimonial-stars {
+    color: var(--gold-light);
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.testimonial-card > p {
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--heading);
+    font-size: 23px;
+    line-height: 1.7;
+}
+
+.testimonial-source {
+    display: block;
+    color: var(--gold-light);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+.testimonial-card .text-link {
+    color: var(--white);
+}
+
+
+/* ==================== FAQ ==================== */
+
+.faq-section {
+    background: var(--cream);
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 100px;
+}
+
+.faq-intro > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 25px;
+    max-width: 390px;
+}
+
+.faq-list {
+    border-top: 1px solid var(--border);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-question {
+    width: 100%;
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: transparent;
+    text-align: left;
+
+    color: var(--forest);
+    font-family: var(--heading);
+    font-size: 18px;
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+.faq-question:hover {
+    color: var(--gold);
+}
+
+.faq-question i {
+    color: var(--gold);
+    font-size: 13px;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.faq-answer p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    padding: 0 30px 25px 0;
+}
+
+
+/* ==================== CONTACT ==================== */
+
+.contact-section {
+    min-height: 560px;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    text-align: center;
+    background: var(--forest-dark);
+}
+
+.contact-background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("https://www.nepalyogaacademy.com/wp-content/uploads/2024/09/Bamboo-Cottage-Nepal-Yoga-Academy.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.contact-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 39, 28, 0.87);
+}
+
+.contact-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 100px 25px;
+}
+
+.contact-content .section-eyebrow {
+    color: var(--gold-light);
+}
+
+.contact-content h2 {
+    color: var(--white);
+    font-family: var(--heading);
+    font-size: clamp(43px, 5vw, 70px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.contact-content h2 em {
+    color: var(--gold-light);
+}
+
+.contact-content > p {
+    max-width: 560px;
+    margin: 25px auto 35px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* ==================== FOOTER ==================== */
+
+.site-footer {
+    background: #17241b;
+    color: var(--white);
+    padding: 80px 7% 0;
+}
+
+.footer-main {
+    max-width: 1450px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.9fr 1.3fr;
+    gap: 65px;
+
+    padding-bottom: 65px;
+}
+
+.footer-logo .brand-text strong {
+    color: var(--white);
+}
+
+.footer-brand > p {
+    max-width: 280px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--gold-light);
+
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--forest-dark);
+    transform: translateY(-4px);
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-column h3 {
+    color: var(--gold-light);
+    font-family: var(--heading);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.footer-column > a,
+.footer-column > p {
+    color: rgba(255, 255, 255, 0.57);
+    font-size: 11px;
+    line-height: 1.9;
+    transition: var(--transition);
+}
+
+.footer-column > a:hover {
+    color: var(--gold-light);
+    padding-left: 5px;
+}
+
+.footer-contact > a,
+.footer-contact > p {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-contact i {
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.footer-bottom {
+    max-width: 1450px;
+    margin: auto;
+
+    padding: 22px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+}
+
+.footer-bottom a {
+    transition: var(--transition);
+}
+
+.footer-bottom a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom i {
+    color: var(--gold);
+    margin-left: 6px;
+}
+
+
+/* ==================== FLOATING WHATSAPP ==================== */
+
+.whatsapp-float {
+    position: fixed;
+    z-index: 900;
+
+    right: 25px;
+    bottom: 27px;
+
+    width: 57px;
+    height: 57px;
+
+    display: grid;
+    place-items: center;
+
+    background: #25d366;
+    color: var(--white);
+
+    border-radius: 50%;
+    font-size: 28px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.3);
+}
+
+
+/* ==================== BOOKING FLOAT ==================== */
+
+.booking-float {
+    position: fixed;
+    z-index: 899;
+
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 17px 15px;
+
+    background: var(--gold);
+    color: var(--forest-dark);
+
+    writing-mode: vertical-rl;
+    font-family: var(--display);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    transition: var(--transition);
+}
+
+.booking-float:hover {
+    padding-right: 22px;
+    background: var(--forest);
+    color: var(--gold-light);
+}
+
+.booking-float i {
+    transform: rotate(90deg);
+}
+
+
+/* ==================== BACK TO TOP ==================== */
+
+.back-to-top {
+    position: fixed;
+    z-index: 850;
+
+    right: 30px;
+    bottom: 100px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--forest);
+    color: var(--gold-light);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: var(--transition);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--gold);
+    color: var(--forest-dark);
+}
+
+
+/* ==================== SCROLL REVEAL ==================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==================== SCROLL PROGRESS ==================== */
+
+.scroll-progress {
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--gold);
+}
+
+
+/* ==================== RESPONSIVE: TABLETS ==================== */
+
+@media (max-width: 1100px) {
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links > a:not(.nav-button) {
+        font-size: 10px;
+    }
+
+    .intro-grid,
+    .guruji-grid {
+        gap: 55px;
+    }
+
+    .courses-grid,
+    .rooms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 45px;
+    }
+
+    .philosophy-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .philosophy-item:nth-child(2) {
+        border-right: none;
+    }
+}
+
+
+/* ==================== RESPONSIVE: MOBILE ==================== */
+
+@media (max-width: 768px) {
+
+    .section-padding {
+        padding: 80px 6%;
+    }
+
+    .announcement-bar {
+        justify-content: center;
+        text-align: center;
+        padding: 9px 15px;
+    }
+
+    .announcement-bar a {
+        display: none;
+    }
+
+    .header-inner {
+        min-height: 75px;
+        padding: 0 6%;
+    }
+
+    .brand-symbol {
+        font-size: 35px;
+    }
+
+    .brand-text strong {
+        font-size: 12px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        padding: 15px 6% 25px;
+
+        background: var(--ivory);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.08);
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: var(--transition);
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links > a:not(.nav-button) {
+        width: 100%;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+    }
+
+    .nav-links > a:not(.nav-button)::after {
+        display: none;
+    }
+
+    .nav-button {
+        margin-top: 15px;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 720px;
+        height: 85vh;
+    }
+
+    .hero-background {
+        background-position: 60% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(18, 32, 23, 0.89),
+            rgba(18, 32, 23, 0.55)
+        );
+    }
+
+    .hero-content {
+        padding: 70px 7%;
+    }
+
+    .hero-label {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero h1 {
+        font-size: clamp(47px, 11vw, 70px);
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-bottom-note {
+        margin-top: 55px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+
+    /* INTRO */
+
+    .intro-grid,
+    .guruji-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .intro-image-main {
+        height: 400px;
+    }
+
+    .intro-content {
+        padding-top: 15px;
+    }
+
+    .section-title {
+        font-size: clamp(38px, 9vw, 53px);
+    }
+
+
+    /* PHILOSOPHY */
+
+    .philosophy-strip {
+        padding: 30px 5%;
+        gap: 10px;
+    }
+
+    .philosophy-item {
+        justify-content: flex-start;
+        border: none;
+        padding: 15px 5px;
+    }
+
+    .philosophy-item h3 {
+        font-size: 15px;
+    }
+
+    .philosophy-item p {
+        font-size: 10px;
+    }
+
+
+    /* COURSES */
+
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .course-image {
+        height: 190px;
+    }
+
+    .course-content {
+        padding: 20px 15px;
+    }
+
+    .course-content h3 {
+        font-size: 19px;
+    }
+
+    .course-content > p {
+        font-size: 11px;
+        min-height: 110px;
+    }
+
+    .course-footer strong {
+        font-size: 18px;
+    }
+
+    .courses-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+
+    /* EXPERIENCE */
+
+    .experience-image {
+        background-attachment: scroll;
+    }
+
+    .experience-content {
+        padding: 90px 7%;
+    }
+
+
+    /* ROOMS */
+
+    .accommodation-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .rooms-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .room-image {
+        height: 230px;
+    }
+
+    .room-info h3 {
+        font-size: 18px;
+    }
+
+
+    /* GURUJI */
+
+    .guruji-image {
+        height: 440px;
+    }
+
+
+    /* TESTIMONIALS */
+
+    .testimonial-card {
+        padding: 40px 22px;
+    }
+
+    .testimonial-card > p {
+        font-size: 19px;
+    }
+
+
+    /* FAQ */
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .faq-question {
+        font-size: 16px;
+        min-height: 70px;
+    }
+
+
+    /* CONTACT */
+
+    .contact-content {
+        padding: 85px 7%;
+    }
+
+
+    /* FOOTER */
+
+    .site-footer {
+        padding: 65px 7% 0;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 25px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .booking-float {
+        font-size: 8px;
+        padding: 14px 11px;
+    }
+
+    .whatsapp-float {
+        width: 51px;
+        height: 51px;
+        right: 17px;
+        bottom: 20px;
+        font-size: 25px;
+    }
+
+    .back-to-top {
+        right: 22px;
+        bottom: 83px;
+    }
+
+}
+
+
+/* ==================== SMALL MOBILE ==================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 680px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
+        max-width: 270px;
+    }
+
+    .hero-bottom-note {
+        font-size: 6px;
+    }
+
+    .philosophy-strip {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .philosophy-icon {
+        font-size: 21px;
+    }
+
+    .philosophy-item h3 {
+        font-size: 13px;
+    }
+
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-image {
+        height: 245px;
+    }
+
+    .course-content > p {
+        min-height: auto;
+    }
+
+    .rooms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .room-image {
+        height: 280px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand > p {
+        max-width: 100%;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-buttons .button {
+        width: 100%;
+        max-width: 270px;
+    }
+
+}
+
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+.logo-icon{
+    width:75px ;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
